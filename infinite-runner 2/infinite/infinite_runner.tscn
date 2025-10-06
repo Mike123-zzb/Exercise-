@@ -1,0 +1,187 @@
+[gd_scene load_steps=25 format=3 uid="uid://crqryr6pr553g"]
+
+[ext_resource type="SpriteFrames" uid="uid://uayh7txf1q2w" path="res://infinite/player_frames.tres" id="1_uq53y"]
+[ext_resource type="Script" uid="uid://dt2navr5fpevm" path="res://infinite/ground_spawner.gd" id="1_v7c3h"]
+[ext_resource type="PackedScene" uid="uid://c46qy2y6wjw5y" path="res://infinite/ground.tscn" id="2_favgj"]
+[ext_resource type="Script" uid="uid://dr8oerkqb3qj2" path="res://infinite/inf_player.gd" id="2_v7c3h"]
+[ext_resource type="Script" uid="uid://dm6sfw0yv3o1b" path="res://infinite/coin.gd" id="5_1dq34"]
+[ext_resource type="AudioStream" uid="uid://ciuqnhbs6sdf6" path="res://infinite/sound/jump.wav" id="5_2gaa7"]
+[ext_resource type="Texture2D" uid="uid://d2y16o6w7g8x8" path="res://infinite/sprites/coin.png" id="6_87mr2"]
+[ext_resource type="AudioStream" uid="uid://cante62q73orv" path="res://infinite/sound/crash.wav" id="6_krt8l"]
+[ext_resource type="AudioStream" uid="uid://6wqblhgvou8x" path="res://infinite/sound/Ludum Dare 38 - Track 2.wav" id="9_42mon"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vvy8n"]
+radius = 18.0
+height = 78.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0or3r"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gaa7"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krt8l"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42mon"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4uhv8"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gext"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs1a4"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yt0v"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vubhw"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8sqv"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpaot"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyjir"]
+atlas = ExtResource("6_87mr2")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hc5yt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0or3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gaa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krt8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42mon")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4uhv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gext")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs1a4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yt0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vubhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8sqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpaot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyjir")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dq34"]
+size = Vector2(35, 36)
+
+[node name="InfiniteRunner" type="Node2D"]
+
+[node name="Ground_spawner" type="Node2D" parent="."]
+position = Vector2(1308, 304)
+script = ExtResource("1_v7c3h")
+
+[node name="Timer" type="Timer" parent="Ground_spawner"]
+autostart = true
+
+[node name="Ground" parent="." instance=ExtResource("2_favgj")]
+position = Vector2(236, 286)
+scale = Vector2(1.74935, 1.69271)
+
+[node name="Ground2" parent="." instance=ExtResource("2_favgj")]
+position = Vector2(431, 287)
+scale = Vector2(2.15047, 1.76477)
+
+[node name="Ground3" parent="." instance=ExtResource("2_favgj")]
+position = Vector2(659, 288)
+scale = Vector2(2.08523, 1.80283)
+
+[node name="Ground4" parent="." instance=ExtResource("2_favgj")]
+position = Vector2(877, 290)
+scale = Vector2(2.05999, 1.79924)
+
+[node name="Ground5" parent="." instance=ExtResource("2_favgj")]
+position = Vector2(1094, 290)
+scale = Vector2(2.05999, 1.79924)
+
+[node name="Ground6" parent="." instance=ExtResource("2_favgj")]
+position = Vector2(1296, 289)
+scale = Vector2(2.05999, 1.79924)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(-30, 41)
+script = ExtResource("2_v7c3h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(292, 53)
+shape = SubResource("CapsuleShape2D_vvy8n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(290, 29)
+scale = Vector2(1.77051, 1.84375)
+sprite_frames = ExtResource("1_uq53y")
+animation = &"hurt"
+autoplay = "default"
+
+[node name="SFX" type="Node2D" parent="Player"]
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="Player/SFX"]
+stream = ExtResource("5_2gaa7")
+
+[node name="Crash" type="AudioStreamPlayer2D" parent="Player/SFX"]
+stream = ExtResource("6_krt8l")
+
+[node name="Coin" type="Area2D" parent="."]
+script = ExtResource("5_1dq34")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Coin"]
+position = Vector2(1342, 232)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_hc5yt")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin"]
+position = Vector2(1342, 230)
+shape = SubResource("RectangleShape2D_1dq34")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_42mon")
+autoplay = true
+
+[connection signal="timeout" from="Ground_spawner/Timer" to="Ground_spawner" method="_on_timer_timeout"]
+[connection signal="animation_finished" from="Player/AnimatedSprite2D" to="Player" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Coin" to="Coin" method="_on_body_entered"]
